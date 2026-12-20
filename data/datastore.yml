@@ -1,0 +1,4 @@
+$schema: https://azuremlschemas.azureedge.net/latest/azureBlob.schema.json
+name: fitbit_landing
+type: azure_blob
+container_name: fitbit-landing

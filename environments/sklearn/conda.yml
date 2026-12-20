@@ -1,0 +1,10 @@
+name: fitops
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - scikit-learn==1.5.2
+      - pandas==2.2.3
+      - mlflow==3.18.2
+      - azureml-mlflow==1.60.0

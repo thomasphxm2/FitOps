@@ -1,0 +1,4 @@
+name: fitbit-daily-train-csv
+version: 1
+type: uri_file
+path: ./prepared/train/train.csv

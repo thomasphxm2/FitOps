@@ -1,0 +1,5 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+name: fitbit-daily-train
+version: 1
+type: mltable
+path: ./prepared/train
