@@ -1,7 +1,7 @@
 import glob, os
 import pandas as pd
 
-files = glob.glob("data/raw/**/dailyActivity_merged.csv", recursive=True)
+files = glob.glob("data/raw data/**/dailyActivity_merged.csv", recursive=True)
 df = pd.concat(pd.read_csv(f) for f in files)
 df["ActivityDate"] = pd.to_datetime(df["ActivityDate"], format="%m/%d/%Y")
 df = df.drop_duplicates(["Id", "ActivityDate"])

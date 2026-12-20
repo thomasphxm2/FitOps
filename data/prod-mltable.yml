@@ -1,0 +1,4 @@
+name: fitbit-daily-prod
+version: 1
+type: mltable
+path: ./prepared/production
