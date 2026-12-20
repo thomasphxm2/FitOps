@@ -33,6 +33,20 @@ resource kv 'Microsoft.KeyVault/vaults@2023-07-01' = {
   }
 }
 
+resource kvPolicy 'Microsoft.KeyVault/vaults/accessPolicies@2023-07-01' = {
+  parent: kv
+  name: 'add'
+  properties: {
+    accessPolicies: [
+      {
+        tenantId: subscription().tenantId
+        objectId: ws.identity.principalId
+        permissions: { keys: ['all'], secrets: ['all'], certificates: ['all'] }
+      }
+    ]
+  }
+}
+
 resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: 'crfitops${suffix}'
   location: location
