@@ -1,0 +1,21 @@
+$schema: https://azuremlschemas.azureedge.net/latest/autoMLJob.schema.json
+type: automl
+experiment_name: fitops-automl
+compute: azureml:cpu-cluster
+task: regression
+primary_metric: normalized_root_mean_squared_error
+target_column_name: Calories
+training_data:
+  type: mltable
+  path: azureml:fitbit-daily-train:1
+n_cross_validations: 5          # small data: cross-validate instead of a holdout
+limits:
+  timeout_minutes: 30
+  trial_timeout_minutes: 10
+  max_trials: 10
+  max_concurrent_trials: 2
+  enable_early_termination: true
+training:
+  enable_model_explainability: true
+featurization:
+  mode: auto
